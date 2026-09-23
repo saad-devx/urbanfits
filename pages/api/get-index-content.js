@@ -18,7 +18,13 @@ const GetIndexContent = async (req, res) => StandardApi(req, res, { verify_user:
         return collection
     }
 
-    const latestArrivals = await getRespectedCollection("latest-arrival/")
+    // without a curated "latest arrival" category the newest products stand in for it
+    let latestArrivals = await getRespectedCollection("latest-arrival/")
+    if (!latestArrivals.length) latestArrivals = await Product.find({})
+        .limit(5)
+        .sort({ createdAt: -1 })
+        .populate("categories")
+
     const newCollection = await getRespectedCollection("new-collection/")
     const womenCollection = await getRespectedCollection("women/")
     const menCollection = await getRespectedCollection("men/")

@@ -1,4 +1,10 @@
+const dns = require('dns');
 const mongoose = require('mongoose');
+
+// resolvers that refuse SRV queries can't expand an atlas "mongodb+srv" uri, so the
+// lookup is pointed at a public one. It has to stay off the client bundle, which this
+// module still reaches through the helpers in cyphers.
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 const ConnectDB = async () => {
   if (mongoose.connections[0].readyState) return console.log("Success! Connection already exists\n");

@@ -18,6 +18,7 @@ import Link from 'next/link';
 import addToCartToast from '@/components/taosts/add-to-cart';
 // Share buttons imports
 import { FacebookShareButton, LinkedinShareButton, TwitterShareButton, PinterestShareButton } from 'react-share'
+import imageUrl from '@/utils/image-url';
 
 export default function Product(props) {
     const productData = { ...props.resProduct, id: props.resProduct._id }
@@ -104,14 +105,14 @@ export default function Product(props) {
     return <>
         <Head>
             <title>{productData.name[locale]}</title>
-            <link rel="shortcut icon" href={process.env.NEXT_PUBLIC_BASE_IMG_URL + productData.cover_image} />
-            <link rel="apple-touch-icon" href={process.env.NEXT_PUBLIC_BASE_IMG_URL + productData.cover_image} />
-            <link rel="image_src" href={process.env.NEXT_PUBLIC_BASE_IMG_URL + productData.cover_image} />
-            <link rel="canonical" href={process.env.NEXT_PUBLIC_BASE_IMG_URL + productData.cover_image} />
+            <link rel="shortcut icon" href={imageUrl(productData.cover_image)} />
+            <link rel="apple-touch-icon" href={imageUrl(productData.cover_image)} />
+            <link rel="image_src" href={imageUrl(productData.cover_image)} />
+            <link rel="canonical" href={imageUrl(productData.cover_image)} />
             <meta property="og:type" content="website" />
-            <meta property="og:url" content={process.env.NEXT_PUBLIC_BASE_IMG_URL + productData.cover_image} />
+            <meta property="og:url" content={imageUrl(productData.cover_image)} />
             <meta property="og:site_name" content="Urban Fits" />
-            <meta property="og:image" itemprop="image primaryImageOfPage" content={process.env.NEXT_PUBLIC_BASE_IMG_URL + productData.cover_image} />
+            <meta property="og:image" itemprop="image primaryImageOfPage" content={imageUrl(productData.cover_image)} />
             <meta name="twitter:card" content="summary" />
             <meta name="twitter:domain" content="stackoverflow.com" />
             <meta name="twitter:title" property="og:title" itemprop="name" content={productData.name.en} />
@@ -121,9 +122,9 @@ export default function Product(props) {
             <meta name="facebook:title" property="og:title" itemprop="name" content={productData.name.en} />
             <meta name="facebook:description" property="og:description" itemprop="description" content={productData.description} />
         </Head>
-        <link itemprop="thumbnailUrl" href={process.env.NEXT_PUBLIC_BASE_IMG_URL + productData.cover_image} />
+        <link itemprop="thumbnailUrl" href={imageUrl(productData.cover_image)} />
         <span itemprop="thumbnail" itemscope itemtype="http://schema.org/ImageObject">
-            <link itemprop="url" href={process.env.NEXT_PUBLIC_BASE_IMG_URL + productData.cover_image} />
+            <link itemprop="url" href={imageUrl(productData.cover_image)} />
         </span>
         <main className="bg-white w-full max-w-[2000px] mx-auto h-full font_urbanist transition-all duration-700">
             <div className="w-full pb-20 flex justify-center">

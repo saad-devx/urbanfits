@@ -15,7 +15,12 @@ export default async function StandardApi(req, res, { method = "GET", verify_use
             let callNextHandler = null;
             if (verify_user || verify_admin) try {
                 const { "session-token": sessionToken } = parse(req.headers.cookie || '');
-                if (!sessionToken) return res.status(401).json("invalid session token");
+                // a missing token has to clear `is_logged_in` too, otherwise the clients
+                // keep believing there is a session and never send the user back to sign in
+                if (!sessionToken) {
+                    RemoveSessionCookie(res);
+                    return res.status(401).json({ success: false, msg: "Your session is invalid or expired. Please sign in again." });
+                }
                 const decodedToken = verify(sessionToken, process.env.NEXT_PUBLIC_SECRET_KEY);
                 if (!isValidObjectId(decodedToken._id)) throw new Error("invalid session token");
                 // if (decode(decodedToken.user_agent) !== req.headers['user-agent']) throw new Error("invalid session token");

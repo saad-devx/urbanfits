@@ -13,6 +13,7 @@ import EmptyCartVector from "../public/emptyCart.svg";
 // const CartBg = process.env.NEXT_PUBLIC_BASE_IMG_URL + '/website-copyrights/cartbg.webp';
 import CartBg from "../public/cartbg.jpg";
 import Link from 'next/link';
+import imageUrl from '@/utils/image-url';
 
 function CartItem({ key, product, locale, toggleCart, updateItemQuantity, removeItem, formatPrice }) {
     const [quantity, setQuantity] = useState(product.quantity);
@@ -49,7 +50,7 @@ function CartItem({ key, product, locale, toggleCart, updateItemQuantity, remove
             {isGiftCard ? <div className="size-full flex flex-col justify-center items-center bg-pinky text-white text-xs lg:text-sm font-semibold">
                 <span className='text-xs md:text-sm lg:text-base font_copper'>E-GIFTCARD</span>
                 AED {product.price}
-            </div> : <Image width={129} height={160} src={process.env.NEXT_PUBLIC_BASE_IMG_URL + product.images[0]} alt={product.name[locale]} className="w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-700" ></Image>}
+            </div> : <Image width={129} height={160} src={imageUrl(product.images[0])} alt={product.name[locale]} className="w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-700" ></Image>}
         </div>
         {/* to be displayed from md breakpoint */}
         <div className="hidden flex-1 md:flex md:w-[85%] lg:py-3 md:p-0 h-full flex-row justify-between items-center font_urbanist_medium">
@@ -155,7 +156,7 @@ export default function Cart({ cart, toggleCart, top_0 }) {
                         </div>
                     </div>
                     <div className="w-full px-4 lg:px-14 mb-20">
-                        <MoreToExplore categoryId={items[0] ? items[0]?.category_id : "64a59d5816b4c91fa1967b2e"} />
+                        <MoreToExplore categoryId={items[0] ? items[0]?.category_id : "women"} />
                     </div>
                 </section>}
         </div>

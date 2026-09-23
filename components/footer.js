@@ -85,14 +85,14 @@ export default function Footer() {
                             <Link href='/stories'>{langObj.exploreMenu.item1}</Link>
                         </li>
                         <li>
-                            <button href='/collections'>{langObj.exploreMenu.item2}</button>
+                            <Link href='/products/category/new-collection?name=new+collection'>{langObj.exploreMenu.item2}</Link>
                         </li>
                         <li>
-                            <button href='/sales'>{langObj.exploreMenu.item3}</button>
+                            <Link href='/products/category/sale'>{langObj.exploreMenu.item3}</Link>
                         </li>
                         {user && user.email ?
                             <li>
-                                <Link href='/user/personalinfo'>{langObj.exploreMenu.item4}</Link>
+                                <Link href='/user/myaccount'>{langObj.exploreMenu.item4}</Link>
                             </li> : null}
                     </nav>
                     <nav className="list-none pb-7 md:pb-3 space-y-2 lg:space-y-4 flex flex-col items-start">

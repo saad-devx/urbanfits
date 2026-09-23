@@ -1,13 +1,13 @@
-const mongoose = require('mongoose')
 import ConnectDB from "@/utils/connect_db"
 import Product from "@/models/product";
 import Category from "@/models/category";
+import { categoryFilter } from "@/utils/category-tree";
 import StandardApi from "@/middlewares/standard_api";
 
 const GetProductByCategory = async (req, res) => StandardApi(req, res, { verify_user: false }, async () => {
     const { id, min_price, max_price, limit = 30 } = req.query;
 
-    if (!mongoose.Types.ObjectId.isValid(id))
+    if (!id)
         return res.status(400).json({
             success: false,
             msg: 'A valid category id is required. Query parameters: id',
@@ -15,34 +15,39 @@ const GetProductByCategory = async (req, res) => StandardApi(req, res, { verify_
 
     await ConnectDB();
 
-    const LIMIT = limit;
-    let totalProducts = await Product.countDocuments({
-        categories: { $in: [mongoose.Types.ObjectId(id)] }
+    const category = await Category.findOne(categoryFilter(id));
+    if (!category) return res.status(404).json({
+        success: false,
+        msg: 'No products found with corresponding category',
     });
 
-    const totalPages = Math.ceil(totalProducts / LIMIT);
+    // products of the child categories come after the ones directly owned by this category
+    const childrenQuery = {
+        $and: [
+            { categories: { $in: category.children } },
+            { categories: { $ne: category._id } }
+        ]
+    };
+    const LIMIT = limit;
+    let totalProducts = await Product.countDocuments({ categories: { $in: [category._id] } });
+    const totalChildProducts = category.children.length ? await Product.countDocuments(childrenQuery) : 0;
+
+    const totalPages = Math.ceil((totalProducts + totalChildProducts) / LIMIT);
     const page = parseInt(req.query.page) || 1;
     const skipProducts = (page - 1) * LIMIT;
-    const products = await Product.find({ categories: { $in: [mongoose.Types.ObjectId(id)] } })
+    const products = await Product.find({ categories: { $in: [category._id] } })
         .sort({ createdAt: -1 })
         .skip(skipProducts)
         .limit(LIMIT)
         .populate("categories");
 
     let childProducts = []
-    if (page >= totalPages) {
-        let category = await Category.findById(id);
-        if (category && category.children.length !== 0) {
-            for (const child of category.children) {
-                let foundChildProducts = await Product.find({ categories: { $in: [child] } })
-                    .sort({ createdAt: -1 })
-                    .skip((page - 1) * LIMIT)
-                    .limit(Math.ceil(category.children.length / LIMIT))
-                    .populate("categories")
-
-                childProducts.push(...foundChildProducts)
-            }
-        }
+    if (totalChildProducts && products.length < LIMIT) {
+        childProducts = await Product.find(childrenQuery)
+            .sort({ createdAt: -1 })
+            .skip(Math.max(skipProducts - totalProducts, 0))
+            .limit(LIMIT - products.length)
+            .populate("categories")
     }
     const finalProducts = products.concat(childProducts)
 

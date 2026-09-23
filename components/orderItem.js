@@ -7,6 +7,7 @@ import jsPDF from 'jspdf';
 import Image from 'next/image'
 import { orderStatuses } from '@/uf.config';
 import toaster from '@/utils/toast_function';
+import imageUrl from '@/utils/image-url';
 
 export default function OrderCard({ key, order, marginClass, langObj, locale }) {
     const [invoice, setInvoice] = useState(false);
@@ -58,7 +59,7 @@ export default function OrderCard({ key, order, marginClass, langObj, locale }) 
                         <span className="font_copper">UF E-GIFTCARD</span>
                         ({order.gift_cards.length})
                     </div> : order.order_items[0] ? <span className='w-24 md:w-28 aspect-square rounded-xl overflow-hidden mr-10'>
-                        <Image width={250} height={250} alt={order._id} src={process.env.NEXT_PUBLIC_BASE_IMG_URL + order.order_items[0]?.image} className="w-full h-full object-top object-cover" />
+                        <Image width={250} height={250} alt={order._id} src={imageUrl(order.order_items[0]?.image)} className="w-full h-full object-top object-cover" />
                     </span> : <span className={`${order.gift_cards[0]?.bg} w-24 md:w-28 aspect-video rounded-xl flex justify-center items-center font_montserrat_bold text-white text-xs tracking-1 uppercase overflow-hidden mr-10`}>{order.gift_cards[0]?.d_name}</span>}
                     <div className="flex-1 h-full md:h-auto flex flex-col md:flex-row justify-between">
                         <div className="flex flex-col">

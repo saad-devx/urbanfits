@@ -31,7 +31,7 @@ export default function Home() {
                 {indexContent?.latestArrivals?.length ? <section>
                     <div className="w-full px-5 md:px-7 lg:px-14 xl:px-20 mb-3 md:mb-5 flex justify-between items-center">
                         <h2 className="font_urbanist_bold text-lg md:xl lg:text-2xl">{langObj.latestArrival}</h2>
-                        {/* <Link href='/products/category/64d517f6218f4e9ee6253b18?name=new+collection' className="px-4 py-2 bg-gray-100 text-xs md:text-[15px] rounded-full font_urbanist_medium">{langObj.visitCollection}</Link> */}
+                        {/* <Link href='/products/category/new-collection?name=new+collection' className="px-4 py-2 bg-gray-100 text-xs md:text-[15px] rounded-full font_urbanist_medium">{langObj.visitCollection}</Link> */}
                     </div>
                     <div className="box_2 w-full px-5 md:px-7 lg:px-14 xl:px-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-2 xl:gap-4 2xl:gap-14">
                         {indexContent?.latestArrivals.map((product, index) => {
@@ -43,10 +43,10 @@ export default function Home() {
                     </div>
                 </section> : (indexLoading && <SkeletonRow />)}
                 {/* Collection Section */}
-                <section>
+                {indexContent?.newCollection?.length ? <section>
                     <div className="w-full px-5 md:px-7 lg:px-14 xl:px-20 mb-3 md:mb-5 flex justify-between items-center">
                         <h2 className="font_urbanist_bold text-lg md:xl lg:text-2xl">{langObj.newCollection}</h2>
-                        <Link href='/products/category/64d517f6218f4e9ee6253b18?name=new+collection' className="px-4 py-2 bg-gray-100 text-xs md:text-[15px] rounded-full font_urbanist_medium">{langObj.visitCollection}</Link>
+                        <Link href='/products/category/new-collection?name=new+collection' className="px-4 py-2 bg-gray-100 text-xs md:text-[15px] rounded-full font_urbanist_medium">{langObj.visitCollection}</Link>
                     </div>
                     <div className="box_2 w-full px-5 md:px-7 lg:px-14 xl:px-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-2 xl:gap-4 2xl:gap-14">
                         {indexContent?.newCollection?.map((product, index) => {
@@ -56,7 +56,7 @@ export default function Home() {
                             else return <Shoppingcard key={"new_collection" + product._id} margin='0' product={product} />
                         })}
                     </div>
-                </section>
+                </section> : (indexLoading && <SkeletonRow />)}
 
                 <section className="w-full px-5 md:px-7 lg:px-14 xl:px-20 grid grid-cols-2 gap-4 xl:gap-7">
                     <OfferCard key={1} href="#" badge="Clearance" heading="Up To" offer="50% Off" />
@@ -66,10 +66,10 @@ export default function Home() {
                 </section>
 
                 {/* Women Collection Section */}
-                <section>
+                {indexContent?.womenCollection?.length ? <section>
                     <div className="w-full px-5 md:px-7 lg:px-14 xl:px-20 mb-3 md:mb-5 flex justify-between items-center">
                         <h2 className="font_urbanist_bold text-lg md:xl lg:text-2xl">{langObj.womenCollection}</h2>
-                        <Link href='/products/category/64a59d5816b4c91fa1967b2e?name=women' className="px-4 py-2 bg-gray-100 text-xs md:text-[15px] rounded-full font_urbanist_medium">{langObj.visitCollection}</Link>
+                        <Link href='/products/category/women?name=women' className="px-4 py-2 bg-gray-100 text-xs md:text-[15px] rounded-full font_urbanist_medium">{langObj.visitCollection}</Link>
                     </div>
                     <div className="box_2 w-full px-5 md:px-7 lg:px-14 xl:px-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-2 xl:gap-4 2xl:gap-14">
                         {indexContent?.womenCollection?.map((product, index) => {
@@ -79,13 +79,13 @@ export default function Home() {
                             else return <Shoppingcard key={"women_collection" + product._id} margin='0' product={product} />
                         })}
                     </div>
-                </section>
+                </section> : (indexLoading && <SkeletonRow />)}
 
                 {/* Men Collection Section */}
                 {indexContent?.menCollection?.length ? <section>
                     <div className="w-full px-5 md:px-7 lg:px-14 xl:px-20 mb-3 md:mb-5 flex justify-between items-center">
                         <h2 className="font_urbanist_bold text-lg md:xl lg:text-2xl">{langObj.menCollection}</h2>
-                        <Link href='/products/category/649b292762a7c100cfb7207f?name=men' className="px-4 py-2 bg-gray-100 text-xs md:text-[15px] rounded-full font_urbanist_medium">{langObj.visitCollection}</Link>
+                        <Link href='/products/category/men?name=men' className="px-4 py-2 bg-gray-100 text-xs md:text-[15px] rounded-full font_urbanist_medium">{langObj.visitCollection}</Link>
                     </div>
                     <div className="box_2 w-full px-5 md:px-7 lg:px-14 xl:px-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-2 xl:gap-4 2xl:gap-14">
                         {indexContent?.menCollection?.map((product, index) => {
@@ -101,7 +101,7 @@ export default function Home() {
                 {indexContent?.kidsCollection?.length ? <section>
                     <div className="w-full px-5 md:px-7 lg:px-14 xl:px-20 mb-3 md:mb-5 flex justify-between items-center">
                         <h2 className="font_urbanist_bold text-lg md:xl lg:text-2xl">{langObj.kidsCollection}</h2>
-                        <Link href='/products/category/64d4dfa643c643cc9c60c672?name=kids' className="px-4 py-2 bg-gray-100 text-xs md:text-[15px] rounded-full font_urbanist_medium">{langObj.visitCollection}</Link>
+                        <Link href='/products/category/kids?name=kids' className="px-4 py-2 bg-gray-100 text-xs md:text-[15px] rounded-full font_urbanist_medium">{langObj.visitCollection}</Link>
                     </div>
                     <div className="box_2 w-full px-5 md:px-7 lg:px-14 xl:px-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-2 xl:gap-4 2xl:gap-14">
                         {indexContent?.kidsCollection?.map((product, index) => {

@@ -9,6 +9,7 @@ import useWallet from "@/hooks/useWallet";
 import useLanguage from "@/hooks/useLanguage";
 import { ufWalletTab as walletLang } from "@/locales";
 import Error403 from "@/pages/403";
+import imageUrl from '@/utils/image-url';
 
 export default function UFwallet() {
     const { points, getUfBalance, walletLoading, currency, formatPriceNum } = useWallet();
@@ -50,7 +51,7 @@ export default function UFwallet() {
                     </div>
                     <div className="w-full h-1/2 p-5 flex justify-center items-center">
                         <span className="w-full h-full">
-                            <Image width={1000} height={1000} className="w-full h-full object-cover" src={process.env.NEXT_PUBLIC_BASE_IMG_URL + user.uf_wallet.bar_code} alt="barcode" />
+                            <Image width={1000} height={1000} className="w-full h-full object-cover" src={imageUrl(user.uf_wallet.bar_code)} alt="barcode" />
                         </span>
                     </div>
                 </div>
@@ -97,7 +98,7 @@ export default function UFwallet() {
                     </div>
                     <div className="w-full h-1/2 p-6 bg-gray-50 flex justify-center items-center">
                         <span className="w-full h-full">
-                            <Image width={1000} height={1000} className="w-full h-full object-cover" src={process.env.NEXT_PUBLIC_BASE_IMG_URL + user.uf_wallet.bar_code} alt="barcode" />
+                            <Image width={1000} height={1000} className="w-full h-full object-cover" src={imageUrl(user.uf_wallet.bar_code)} alt="barcode" />
                         </span>
                     </div>
                 </div>

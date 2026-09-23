@@ -1,5 +1,6 @@
 import { toast, Slide } from "react-toastify";
 import Image from "next/image";
+import imageUrl from '@/utils/image-url';
 
 const CartTost = ({ toastProps, productName, addTo, image }) => <div className="flex items-center gap-x-4 text-xs lg:text-sm">
     <div className="w-13 md:w-16 lg:w-20 aspect-square border rounded-sm lg:rounded-md overflow-hidden">
@@ -11,7 +12,7 @@ const CartTost = ({ toastProps, productName, addTo, image }) => <div className="
 </div>
 
 export default function addToCartToast(productName, image, addTo) {
-    toast(<CartTost productName={productName} addTo={addTo} image={process.env.NEXT_PUBLIC_BASE_IMG_URL + image} />, {
+    toast(<CartTost productName={productName} addTo={addTo} image={imageUrl(image)} />, {
         closeButton: false,
         icon: false,
         autoClose: 5000,

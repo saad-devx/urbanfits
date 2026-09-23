@@ -13,10 +13,10 @@ const useCategories = create((set, get) => ({
             set(() => (
                 { categories: data.categories }
             ))
-            callback(data.categories[0])
+            if (callback) callback(data.categories)
         } catch (error) {
             console.log(error)
-            toaster("error", error.response.data.msg)
+            toaster("error", error?.response?.data?.msg || "Network error")
         }
         return set(() => ({ categLoading: false }))
     },

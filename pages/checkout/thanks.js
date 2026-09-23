@@ -8,6 +8,7 @@ import { thanksPage as thanksLang } from '@/locales';
 import useLanguage from '@/hooks/useLanguage';
 import { useCart } from 'react-use-cart';
 import Image from 'next/image';
+import imageUrl from '@/utils/image-url';
 
 export default function Thanks() {
     const { getUfBalance, formatPrice } = useWallet();
@@ -51,7 +52,7 @@ export default function Thanks() {
                         {orderData?.order_items?.map((item) => {
                             return <div className="w-full my-5 flex justify-between items-center">
                                 <div className="w-1/4 md:w-1/4 aspect-square">
-                                    <Image width={560} height={590} src={process.env.NEXT_PUBLIC_BASE_IMG_URL + item.image} alt={item.name[locale]} className="w-full h-full rounded-lg md:rounded-xl object-cover object-top" />
+                                    <Image width={560} height={590} src={imageUrl(item.image)} alt={item.name[locale]} className="w-full h-full rounded-lg md:rounded-xl object-cover object-top" />
                                 </div>
                                 <span className="flex flex-col items-end">
                                     <h1 className="text-base lg:text-xl font_urbanist_medium">{item.name[locale]}</h1>

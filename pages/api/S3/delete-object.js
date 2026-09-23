@@ -7,6 +7,7 @@ const DeleteS3Object = async (req, res) => StandardApi(req, res, { method: "PUT"
 
     const client = new S3Client({
         region: process.env.NEXT_PUBLIC_AWS_REGION,
+        endpoint: process.env.NEXT_PUBLIC_S3_ENDPOINT,
         credentials: {
             accessKeyId: process.env.NEXT_PUBLIC_AWS_ACCESS_KEY,
             secretAccessKey: process.env.NEXT_PUBLIC_AWS_SECRET_KEY,

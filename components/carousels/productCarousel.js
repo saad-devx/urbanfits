@@ -3,6 +3,7 @@ import Image from 'next/image'
 import ImgLoader from '../loaders/imgLoader';
 import { Splide, SplideSlide } from '@splidejs/react-splide';
 import '@splidejs/react-splide/css';
+import imageUrl from '@/utils/image-url';
 
 export default function ProductCarousel(props) {
   const [images, setImages] = useState([])
@@ -32,7 +33,7 @@ export default function ProductCarousel(props) {
             return (
               <SplideSlide className='w-full layout_height flex justify-center items-center' >
                 <ImgLoader loading={loading} />
-                <Image className={`${loading ? 'w-0 h-0' : 'w-full h-full'} object-cover object-center`} onLoad={() => setLoading(false)} priority={true} width={1200} height={1265} src={process.env.NEXT_PUBLIC_BASE_IMG_URL + img} alt="Urban images" />
+                <Image className={`${loading ? 'w-0 h-0' : 'w-full h-full'} object-cover object-center`} onLoad={() => setLoading(false)} priority={true} width={1200} height={1265} src={imageUrl(img)} alt="Urban images" />
               </SplideSlide>
             )
           })}
@@ -56,7 +57,7 @@ export default function ProductCarousel(props) {
             {images.map((img) => {
               return (
                 <SplideSlide className='w-full' >
-                  <Image className='w-full h-full object-cover object-center' width={1200} height={1265} src={process.env.NEXT_PUBLIC_BASE_IMG_URL + img} alt="Urban images" />
+                  <Image className='w-full h-full object-cover object-center' width={1200} height={1265} src={imageUrl(img)} alt="Urban images" />
                 </SplideSlide>)
             })}
           </Splide>
@@ -80,7 +81,7 @@ export default function ProductCarousel(props) {
             return (
               <SplideSlide className='w-full h-[94vw] flex justify-center items-center' >
                 <ImgLoader loading={loading} />
-                <Image className={`${loading ? 'w-0 h-0' : 'w-full h-full'} object-cover object-center`} onLoad={() => setLoading(false)} width={1200} height={1265} src={process.env.NEXT_PUBLIC_BASE_IMG_URL + img} alt="Urban images" />
+                <Image className={`${loading ? 'w-0 h-0' : 'w-full h-full'} object-cover object-center`} onLoad={() => setLoading(false)} width={1200} height={1265} src={imageUrl(img)} alt="Urban images" />
               </SplideSlide>
             )
           })}
@@ -101,7 +102,7 @@ export default function ProductCarousel(props) {
           {images.map((img) => {
             return (
               <SplideSlide className='h-[20vw]' >
-                <Image className='w-full object-cover object-center' width={1200} height={1265} src={process.env.NEXT_PUBLIC_BASE_IMG_URL + img} alt="Urban images" />
+                <Image className='w-full object-cover object-center' width={1200} height={1265} src={imageUrl(img)} alt="Urban images" />
               </SplideSlide>)
           })}
         </Splide>

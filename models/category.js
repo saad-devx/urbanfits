@@ -4,13 +4,11 @@ const CategorySchema = new mongoose.Schema({
     name: {
         en: {
             type: String,
-            required: true,
-            unique: true
+            required: true
         },
         ar: {
             type: String,
-            required: true,
-            unique: true
+            required: true
         }
     },
     slug: {

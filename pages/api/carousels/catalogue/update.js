@@ -10,14 +10,18 @@ const UpdateCatalogueCarousel = async (req, res) => StandardApi(req, res, { meth
 
     const oldCarousel = await CatalogueCarousel.findOne({}).lean();
     if (oldCarousel) {
+        // slides the admin kept still point at their stored images, only the ones that
+        // were replaced or removed are dropped from the bucket
+        const keptImages = new Set(slides.flatMap(slide => [slide.image1, slide.image2]));
         for (let [index, slide] of oldCarousel.slides.entries()) {
-            try {
-                await axios.put(`${process.env.NEXT_PUBLIC_HOST}/api/S3/delete-object?object_url=${slide.image1.substring(1)}`)
-                await axios.put(`${process.env.NEXT_PUBLIC_HOST}/api/S3/delete-object?object_url=${slide.image2.substring(1)}`)
-                console.log(`Images of slide #${index} deleted successfully.`)
-            } catch (e) { console.log("Error deleting an S3 object: ", e) }
+            for (const image of [slide.image1, slide.image2]) {
+                if (keptImages.has(image)) continue
+                try {
+                    await axios.put(`${process.env.NEXT_PUBLIC_HOST}/api/S3/delete-object?object_url=${image.substring(1)}`)
+                    console.log(`An image of slide #${index} deleted successfully.`)
+                } catch (e) { console.log("Error deleting an S3 object: ", e) }
+            }
         }
-        await CatalogueCarousel.deleteMany({});
     }
 
     const carousel = await CatalogueCarousel.findOneAndUpdate({}, { slides }, { upsert: true, lean: true, new: true });

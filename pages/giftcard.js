@@ -9,6 +9,7 @@ import { useFormik } from 'formik';
 import { useCart } from 'react-use-cart';
 import useWallet from '@/hooks/useWallet';
 import toaster from '@/utils/toast_function';
+import imageUrl from '@/utils/image-url';
 
 const PriceBtn = ({ price, giftPrice, setGiftPrice }) => {
     const selected = price === giftPrice;
@@ -224,7 +225,7 @@ export default function Giftcard() {
                             <section className="pl-8 lg:pl-10">
                                 <div className="w-full flex gap-x-[3%]">
                                     {giftCardCovers[coverType].map((src, index) => <button onClick={() => setFieldValue("cover", src)} style={{ width: "23%", aspectRatio: "5/7" }} className={`group hover:scale-90 border hover:border-pinky ${values.cover === src ? "ring-2 ring-pinky" : "border-gray-200"} rounded-lg overflow-hidden transition-all duration-500 ease-[0.87, 0, 0.13, 1]`}>
-                                        <Image key={index} width={232} height={348} src={process.env.NEXT_PUBLIC_BASE_IMG_URL + src} className='w-full h-full object-cover group-hover:scale-[1.2] transition-all duration-500 ease-[0.87, 0, 0.13, 1]' alt='birthday card 1' />
+                                        <Image key={index} width={232} height={348} src={imageUrl(src)} className='w-full h-full object-cover group-hover:scale-[1.2] transition-all duration-500 ease-[0.87, 0, 0.13, 1]' alt='birthday card 1' />
                                     </button>)}
                                 </div>
                                 <button onClick={() => setTranslate(3)} disabled={!values.cover} className={`${!values.cover && "opacity-60 pointer-events-none"} w-full mt-4 py-3 text-center text-white text-semibold bg-pinky rounded-lg`}>Continue</button>

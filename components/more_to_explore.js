@@ -17,7 +17,7 @@ export const NoProductsSection = () => {
     </section>
 }
 
-export default function MoreToExplore({ categoryId = "64a59d5816b4c91fa1967b2e" }) {
+export default function MoreToExplore({ categoryId = "women" }) {
     const { getRelativeCategories, categLoading } = useCategories();
     const { getProducts, productLoading } = useProduct();
     const { locale } = useLanguage();
@@ -50,14 +50,16 @@ export default function MoreToExplore({ categoryId = "64a59d5816b4c91fa1967b2e" 
         }, 5)
     }
 
+    const category_id = typeof categoryId === "object" ? categoryId?._id : categoryId
+
     useEffect(() => {
-        let category_id = categoryId
-        if (typeof categoryId === "object") category_id = categoryId._id
-        if (categoryId) getRelativeCategories(category_id, (data) => {
+        if (!category_id) return
+        setActiveItem("latest_arrivals")
+        getRelativeCategories(category_id, (data) => {
             setExploreData(data)
             setDisplayProducts(data.latest_arrivals)
         })
-    }, [])
+    }, [category_id])
 
     return <div className="w-full mt-12 lg:mt-20 xl:mt-28">
         <h3 className="text-lg md:text-2xl text-center md:text-left font_urbanist_bold">{dictionary.title}</h3>

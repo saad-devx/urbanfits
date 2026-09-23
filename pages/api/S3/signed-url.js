@@ -3,7 +3,7 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import StandardApi from "@/middlewares/standard_api";
 
 const GetSignedS3Url = async (req, res) => StandardApi(req, res, { verify_user: false }, async () => {
-    const { file_key } = req.query;
+    const { file_key, content_type } = req.query;
     if (!file_key) return res.status(403).json({ success: false, msg: "A valid `file_key` query parameter required." })
 
     const s3client = new S3Client({
@@ -14,10 +14,11 @@ const GetSignedS3Url = async (req, res) => StandardApi(req, res, { verify_user: 
             secretAccessKey: process.env.NEXT_PUBLIC_AWS_SECRET_KEY,
         }
     });
+    // the content type is part of the signature, the uploader has to send back the very same one
     const putCommand = new PutObjectCommand({
         Bucket: process.env.NEXT_PUBLIC_S3_BUCKET_NAME,
         Key: file_key,
-        ContentType: "image/webp"
+        ContentType: content_type || "image/webp"
     });
     const uploadUrl = await getSignedUrl(s3client, putCommand);
 

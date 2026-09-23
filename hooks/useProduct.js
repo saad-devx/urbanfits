@@ -12,7 +12,7 @@ const useProduct = create((set, get) => ({
         set(() => ({ productLoading: true }))
         try {
             if (category_id) {
-                const { data } = await axios.get(`${process.env.NEXT_PUBLIC_HOST}/api/products/get/bycategory?id=${category_id}&page=${page}&min_price=${minPrice}&max_price=${maxPrice}?limit=${limit}`)
+                const { data } = await axios.get(`${process.env.NEXT_PUBLIC_HOST}/api/products/get/bycategory?id=${category_id}&page=${page}&limit=${limit}${minPrice ? `&min_price=${minPrice}` : ''}${maxPrice ? `&max_price=${maxPrice}` : ''}`)
                 set(() => ({
                     products: data.products,
                     totalProducts: data.totalProducts,

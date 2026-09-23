@@ -26,6 +26,8 @@ export default function ProductCatalogueCategory({ products, minPrice, maxPrice,
 
     useEffect(() => {
         setCatalogueProducts(products)
+        setFilteredData({ array: products })
+        setFRecourses({ minPrice, maxPrice, availableColors, availableSizes })
 
         return () => {
             setCatalogueProducts([])

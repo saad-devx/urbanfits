@@ -4,6 +4,7 @@ import '@splidejs/react-splide/css';
 import Link from 'next/link';
 import Image from 'next/image';
 import placeholederImg from "../../public/carousel-placeholder.webp"
+import imageUrl from '@/utils/image-url';
 
 export default function HomeCarousel({ homeSlides, getHomeSlides }) {
     const [play, setPlay] = useState(true);
@@ -49,7 +50,7 @@ export default function HomeCarousel({ homeSlides, getHomeSlides }) {
                                     className='w-full h-full object-cover'
                                     width={1500}
                                     height={650}
-                                    src={slide.local ? slide.image : process.env.NEXT_PUBLIC_BASE_IMG_URL + slide.image}
+                                    src={slide.local ? slide.image : imageUrl(slide.image)}
                                     priority={index === 0}
                                     alt={slide.title}
                                     onLoad={() => { if (index === 0) setIsLoaded(true) }}

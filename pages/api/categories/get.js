@@ -6,8 +6,8 @@ const getCategories = async (req, res) => StandardApi(req, res, { verify_admin: 
     const { populate_parents } = req.query
     await ConnectDB()
     let categories;
-    if (populate_parents !== undefined && (populate_parents == "false" || populate_parents == false)) categories = await Category.find()
-    else categories = await Category.find().populate('parent')
+    if (populate_parents !== undefined && (populate_parents == "false" || populate_parents == false)) categories = await Category.find().sort({ path: 1 })
+    else categories = await Category.find().sort({ path: 1 }).populate('parent')
 
     res.status(200).json({
         success: true,

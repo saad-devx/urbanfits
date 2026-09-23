@@ -7,19 +7,20 @@ const useCarousel = create(persist((set, get) => ({
     homeSlides: [],
     catalogueSlides: [],
     indexContent: null,
+    slidesRefreshAfter: null,
     refreshAfter: null,
     carouselLoading: false,
     indexLoading: false,
 
     getHomeSlides: async (callback) => {
-        const { refreshAfter } = get();
-        if (refreshAfter && Date.now() < new Date(refreshAfter).getTime()) return console.log("carousel request cancelled.");
+        const { slidesRefreshAfter } = get();
+        if (slidesRefreshAfter && Date.now() < new Date(slidesRefreshAfter).getTime()) return console.log("carousel request cancelled.");
         try {
             console.log("making carousel request.");
             set(() => ({ carouselLoading: true }))
             const { data } = await axios.get(`${process.env.NEXT_PUBLIC_HOST}/api/carousels/home/get`);
-            set(() => ({ homeSlides: data.carousel.slides, refreshAfter: new Date(new Date().getTime() + 5 * 60000) }));
-            if (callback) callback(data.carousel.slides);
+            set(() => ({ homeSlides: data.carousel?.slides || [], slidesRefreshAfter: new Date(new Date().getTime() + 5 * 60000) }));
+            if (callback) callback(data.carousel?.slides || []);
         } catch (error) {
             console.log(error)
             toaster("error", error?.response?.data?.msg || "Network Error")
@@ -30,8 +31,8 @@ const useCarousel = create(persist((set, get) => ({
         try {
             set(() => ({ carouselLoading: true }))
             const { data } = await axios.get(`${process.env.NEXT_PUBLIC_HOST}/api/carousels/catalogue/get`);
-            set(() => ({ catalogueSlides: data.carousel.slides }))
-            if (callback) callback(data.carousel.slides)
+            set(() => ({ catalogueSlides: data.carousel?.slides || [] }))
+            if (callback) callback(data.carousel?.slides || [])
         } catch (error) {
             console.log(error)
             toaster("error", error?.response?.data?.msg || "Network Error")
@@ -39,8 +40,8 @@ const useCarousel = create(persist((set, get) => ({
     },
 
     getIndexContent: async (callback) => {
-        const { refreshAfter, homeSlides } = get();
-        if (homeSlides.length && refreshAfter && new Date().getTime() < new Date(refreshAfter).getTime()) return console.log("index content request cancelled.");
+        const { refreshAfter, indexContent } = get();
+        if (indexContent && refreshAfter && new Date().getTime() < new Date(refreshAfter).getTime()) return console.log("index content request cancelled.");
         try {
             console.log("making index content request.");
             set(() => ({ indexLoading: true }))
@@ -58,6 +59,7 @@ const useCarousel = create(persist((set, get) => ({
     partialize: (state) => ({
         indexContent: state.indexContent,
         refreshAfter: state.refreshAfter,
+        slidesRefreshAfter: state.slidesRefreshAfter,
         homeSlides: state.homeSlides,
         catalogueSlides: state.catalogueSlides
     })

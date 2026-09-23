@@ -20,7 +20,7 @@ const createUFcard = async () => {
             text: cardNumber,
             scale: 4,
         })
-        const barCodeUrl = await uploadImage(barCode, `uf-wallet-barcodes/${cardNumber}`)
+        const barCodeUrl = await uploadImage(barCode, `uf-wallet-barcodes/${cardNumber}`, "image/png")
         return {
             card_number: cardNumber,
             bar_code: barCodeUrl

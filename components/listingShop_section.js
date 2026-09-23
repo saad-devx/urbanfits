@@ -1,6 +1,6 @@
 import Image from 'next/image'
-import blackThemeBg from '@/public/listing banners/listingbg1.webp'
-import whiteThemeBg from '@/public/listing banners/listingbg2.webp'
+import blackThemeBg from '@/public/listing banners/listingbg1.jpg'
+import whiteThemeBg from '@/public/listing banners/listingbg2.jpg'
 import useLanguage from '@/hooks/useLanguage';
 import { authPage as authLang } from '@/locales';
 import Link from 'next/link';

@@ -12,6 +12,7 @@ import Logout from '@/components/modals/logout';
 import Link from 'next/link';
 import uploadImage from '@/utils/uploadImage';
 import Image from 'next/image';
+import imageUrl from '@/utils/image-url';
 import {
     AccountIcon,
     ReviewsIcon,
@@ -62,7 +63,7 @@ export default function User({ loading, profileNull, children }) {
     const getPfp = () => {
         if (!user) return
         if (user.image) return user.image
-        else return process.env.DEFAULT_PFP
+        else return process.env.NEXT_PUBLIC_DEFAULT_PFP
     }
     const [photo, setPhoto] = useState(getPfp)
     const onFileChange = async (e) => {
@@ -104,7 +105,7 @@ export default function User({ loading, profileNull, children }) {
     }, [])
 
     const langObj = accountLang[locale];
-    const profileImage = user?.image?.includes("google") ? user.image : process.env.NEXT_PUBLIC_BASE_IMG_URL + photo + '?timestamp=' + Date.now();
+    const profileImage = imageUrl(photo) + '?timestamp=' + Date.now();
 
     if (window.matchMedia('(max-width: 760px)').matches) return <>
         <Logout show={logout} setLogout={setLogout} />
@@ -272,7 +273,7 @@ export default function User({ loading, profileNull, children }) {
                 {recentItems.length ? recentItems.map((item, i) => {
                     return <Link href={item.href} key={i} className="w-full font_urbanist_medium text-sm flex flex-col items-center justify-center gap-y-2">
                         <span className="w-full aspect-square rounded-xl overflow-hidden">
-                            <Image width={250} height={250} src={process.env.NEXT_PUBLIC_BASE_IMG_URL + item.image} alt={item.name[locale]} className='w-full h-full object-cover' />
+                            <Image width={250} height={250} src={imageUrl(item.image)} alt={item.name[locale]} className='w-full h-full object-cover' />
                         </span>
                         {item.name[locale]}
                     </Link>

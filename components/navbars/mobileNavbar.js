@@ -54,11 +54,11 @@ function MobileNavbar({ isLoggedIn, cart, toggleCart, logout, setLogout, totalUn
             </nav>
             <section className="w-full mt-16">
                 <MobileListItem toggleMenu={toggleMenu} key={0} name={langObj.categoryMenu.heading} subLinks={[
-                    { comingSoon: true, name: langObj.categoryMenu.item1, href: "/products/category/64d517f6218f4e9ee6253b18?name=new+collection" },
-                    { comingSoon: true, name: langObj.categoryMenu.item2, href: "/products/category/64a59d5816b4c91fa1967b2e?name=women" },
-                    { comingSoon: true, name: langObj.categoryMenu.item3, href: "/products/category/649b292762a7c100cfb7207f?name=men" },
-                    { comingSoon: true, name: langObj.categoryMenu.item4, href: "/products/category/64d4dfa643c643cc9c60c672?name=kids" },
-                    { comingSoon: true, name: langObj.categoryMenu.item5, href: "/products/category/all-categories" }
+                    { name: langObj.categoryMenu.item1, href: "/products/category/new-collection?name=new+collection" },
+                    { name: langObj.categoryMenu.item2, href: "/products/category/women?name=women" },
+                    { name: langObj.categoryMenu.item3, href: "/products/category/men?name=men" },
+                    { name: langObj.categoryMenu.item4, href: "/products/category/kids?name=kids" },
+                    { name: langObj.categoryMenu.item5, href: "/products/category/all-categories" }
                 ]} />
                 <MobileListItem toggleMenu={toggleMenu} key={1} name={langObj.ufPointsMenu.heading} subLinks={[
                     { name: langObj.ufPointsMenu.item1, href: isLoggedIn() ? "/user/myaccount" : "/auth/login" },
@@ -66,10 +66,10 @@ function MobileNavbar({ isLoggedIn, cart, toggleCart, logout, setLogout, totalUn
                     { name: langObj.ufPointsMenu.item3, href: "/earn-ufpoints" }
                 ]} />
                 <MobileListItem toggleMenu={toggleMenu} key={2} name={langObj.saleMenu.heading} subLinks={[
-                    { name: langObj.saleMenu.item1, href: "#" },
-                    { name: langObj.saleMenu.item2, href: "#" },
-                    { name: langObj.saleMenu.item3, href: "#" },
-                    { name: langObj.saleMenu.item4, href: "#" }
+                    { name: langObj.saleMenu.item1, href: "/products/category/sale" },
+                    { name: langObj.saleMenu.item2, href: "/products/category/sale" },
+                    { name: langObj.saleMenu.item3, href: "/products/category/sale" },
+                    { name: langObj.saleMenu.item4, href: "/products/category/sale" }
                 ]} />
                 <MobileListItem toggleMenu={toggleMenu} key={3} name={langObj.accessoriesMenu.heading} subLinks={[
                     { comingSoon: true, name: langObj.accessoriesMenu.item1, href: "#" },

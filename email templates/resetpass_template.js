@@ -402,7 +402,7 @@ const resetPassTemplate = (username, otp) => {
                                                                     style="padding:0;Margin:0;padding-top:5px;font-size:0px">
                                                                     <a target="_blank" href="https://urbanfits.ae"
                                                                         style="mso-line-height-rule:exactly;text-decoration:underline;color:#999999;font-size:12px">
-                                                                        <img src="https://urban-fits.s3.ap-south-1.amazonaws.com/website-copyrights/logo_pink.png"
+                                                                        <img src="${process.env.NEXT_PUBLIC_BASE_IMG_URL}/website-copyrights/logo_pink.png"
                                                                             alt="Logo" width="50"
                                                                             style="display:block;outline:none;text-decoration:none"
                                                                             title="Logo">
@@ -909,7 +909,7 @@ const resetPassTemplate = (username, otp) => {
                                                                     style="padding:0;Margin:0;font-size:0"><a
                                                                         target="_blank" href="https://urbanfits.ae"
                                                                         style="mso-line-height-rule:exactly;text-decoration:underline;color:#CCCCCC;font-size:12px"><img
-                                                                            src="https://urban-fits.s3.ap-south-1.amazonaws.com/website-copyrights/logo_pink_outlined.png"
+                                                                            src="${process.env.NEXT_PUBLIC_BASE_IMG_URL}/website-copyrights/logo_pink_outlined.png"
                                                                             alt="Urban Fits" width="80"
                                                                             style="display:block;font-size:14px;border:0;outline:none;text-decoration:none"></a>
                                                                 </td>
